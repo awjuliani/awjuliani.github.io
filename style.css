@@ -45,9 +45,17 @@ h1 {font-size:min(4.95vw,64px); letter-spacing:-.045em; word-spacing:.028em; mar
 .byline a:hover,.about a:hover,footer a:hover {text-decoration:underline; text-underline-offset:3px}
 .bio p,.about p {font:clamp(19px,1.58vw,22px)/1.53 var(--serif); letter-spacing:-.009em; text-wrap:pretty}
 .bio p {margin:0 0 12px}
-.links {font-size:15px; gap:clamp(18px,2.25vw,32px); flex-wrap:wrap; font-weight:500}
+.links {font-size:15px; gap:12px; justify-content:space-between; flex-wrap:wrap; font-weight:500; container-type:inline-size}
 .links a {gap:8px; min-height:44px}
 .links svg {color:var(--accent); width:20px; height:20px}
+.links .x-profile:hover span {text-decoration:underline; text-underline-offset:3px}
+@container (max-width:490px){
+  .links a {gap:5px}
+  .links .x-profile span {display:none}
+  .links .x-profile {min-width:44px; justify-content:center; margin-right:-14px}
+  .links .x-profile svg {width:20px; height:20px}
+  .links .x-profile:hover svg {color:var(--ink)}
+}
 #selected {border-top:1px solid var(--rule); padding:28px 0}
 .heading, footer {justify-content:space-between}
 h2 {font-size:clamp(32px,3vw,41px); letter-spacing:-.04em}
@@ -119,14 +127,14 @@ input {display:block; font:inherit; padding:12px 15px; border:1px solid var(--ru
   .bar {gap:15px}
   .mark span {display:none}
   .byline {font-size:15px; gap:12px}
-  .links {font-size:14px; gap:18px}
+  .links {font-size:14px; gap:10px}
   .cards {gap:36px 20px}
   .intro {padding:42px 0}
 }
 @media(max-width:900px){
   .intro {grid-template-columns:1fr 1.1fr; gap:4%}
   h1 {font-size:4.8vw}
-  .links {gap:15px}
+  .links {gap:6px}
   .links a {gap:5px}
   .links svg {width:17px}
   .bar {height:70px}
@@ -149,7 +157,7 @@ input {display:block; font:inherit; padding:12px 15px; border:1px solid var(--ru
   h1 {font-size:clamp(32px,10.1vw,62px)}
   .byline {margin-top:17px; font-size:15px; line-height:1.4}
   .bio p {margin:18px 0 8px; font-size:18px; line-height:1.48}
-  .links {gap:6px; justify-content:space-between; max-width:400px}
+  .links {max-width:530px}
   .links a {gap:5px}
   .links svg {width:17px; height:17px}
   .heading {align-items:flex-start; flex-direction:column; gap:5px}
@@ -186,8 +194,8 @@ input {display:block; font:inherit; padding:12px 15px; border:1px solid var(--ru
   .bio p {font-size:18px}
   .filters {font-size:14px}
 }
-@media(max-width:350px){
-  .links [data-icon] {display:none}
+@container (max-width:343px){
+  .links a:not(.x-profile) svg {display:none}
 }
 @media(max-width:760px){
   #selected .cards {gap:0; margin-top:2px}
