@@ -50,6 +50,8 @@ Medium supplies a rolling feed. The importer merges new entries with the checked
 
 Run `npm run refresh` to add recent entries to `content/writing.yml` locally. Commit that file when featuring an essay, customizing its metadata or keeping a local copy. New posts use Medium’s thumbnail URL by default. To use a local image, put it in `assets/img/writing/` and update the entry’s `image` path. Keep `id`, `slug`, and publication year stable.
 
+Writing thumbnails use a centered 3:2 crop by default. In `content/writing.yml`, add `framing: contain` to show a complete diagram or title slide, or use `framing: top` or `framing: bottom` to keep an off-center subject visible. These settings only affect the Writing archive.
+
 ## Implementation
 
 - [build.js](build.js) reads the source files, renders pages, and generates the sitemap, robots file, Atom feed, and redirects.

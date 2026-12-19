@@ -91,19 +91,20 @@ export function projects(items) {
   </div>`;
 }
 
-function thumbnail(image) {
+function thumbnail(image, framing) {
   if (!image) return '';
   // Existing small JPEGs are suitable for low-density list views only.
   const small = image.replace(/\.png$/, '.jpg');
   const responsive = image.startsWith('/assets/img/publication_preview/') &&
     small !== image && existsSync('.' + small);
   const sizes = responsive ? ` srcset="${e(small)} 1x, ${e(image)} 2x"` : '';
-  return `<img class="thumbnail" src="${e(image)}"${sizes} alt="" loading="lazy">`;
+  const frame = framing ? ` data-frame="${e(framing)}"` : '';
+  return `<img class="thumbnail" src="${e(image)}"${sizes}${frame} alt="" loading="lazy">`;
 }
 
-export function row(link, label, title, info = '', image = '') {
+export function row(link, label, title, info = '', image = '', framing = '') {
   return `<a href="${e(link)}">
-    ${thumbnail(image)}
+    ${thumbnail(image, framing)}
     <div><small>${e(label)}</small> <h2>${e(title)}</h2> ${info ? `<p>${info}</p>` : ''}</div>
     ${icon('out')}
   </a>`;
@@ -128,8 +129,8 @@ export function talks(items) {
 
 export function writing(site, posts) {
   return `<p>Essays on <a href="${e(site.links.Medium)}">Medium</a>.</p>
-    <div class="list illustrated">
-      ${posts.map(p => row(p.link, date(p, { dateStyle: 'long' }), p.title, '', p.image)).join('\n      ')}
+    <div class="list illustrated writing">
+      ${posts.map(p => row(p.link, date(p, { dateStyle: 'long' }), p.title, '', p.image, p.framing)).join('\n      ')}
     </div>`;
 }
 
