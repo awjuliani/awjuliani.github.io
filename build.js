@@ -11,9 +11,9 @@ import { readingGroups } from './templates/books.js';
 const read = file => readFileSync(file, 'utf8');
 const data = name => parse(read('content/' + name + '.yml'));
 const site = data('site');
-const domain = existsSync('CNAME') ? read('CNAME').trim() : 'awjuliani.github.io';
-if (!/^[a-z0-9.-]+$/i.test(domain)) throw new Error('CNAME must be a hostname');
-site.url = 'https://' + domain;
+// The user site must stay on github.io so project sites keep their original URLs.
+if (existsSync('CNAME')) throw new Error('Set the custom domain only in awjuliani/arthurjuliani.com.');
+site.url = 'https://arthurjuliani.com';
 
 function publication({ citationKey: id, entryTags: fields }) {
   const p = Object.fromEntries(Object.entries(fields).map(([key, value]) => [key.toLowerCase(), value]));
@@ -84,18 +84,20 @@ page('/blog/page/2/', writing(site, posts.slice(5), 'earlier'), 'Earlier writing
 for (const post of posts) add(postPath(post), redirect(post));
 add('/blog/archive.yml', read('content/writing.yml'));
 
+// Preserve IDs for readers subscribed to the original Atom feed.
+const legacy = 'https://awjuliani.github.io';
 const entries = posts.map(post => `<entry>
     <title>${e(post.title)}</title>
-    <id>${site.url + postPath(post).slice(0, -1)}</id>
+    <id>${legacy + postPath(post).slice(0, -1)}</id>
     <link href="${e(post.link)}"/>
     <updated>${new Date(post.date).toISOString()}</updated>
   </entry>`);
 add('/feed.xml', `<?xml version="1.0" encoding="utf-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
-  <id>${site.url}/feed.xml</id>
+  <id>${legacy}/feed.xml</id>
   <title>${e(site.name)} · Writing</title>
   <author><name>${e(site.name)}</name></author>
-  <link rel="self" href="${site.url}/feed.xml"/>
+  <link rel="self" href="${legacy}/feed.xml"/>
   <link href="${site.url}/blog/"/>
   <updated>${new Date(posts[0].date).toISOString()}</updated>
   ${entries.join('\n  ')}
@@ -106,7 +108,6 @@ add('/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 </urlset>\n`);
 add('/robots.txt', `User-agent: *\nDisallow:\n\nSitemap: ${site.url}/sitemap.xml\n`);
 add('/.nojekyll', '');
-if (existsSync('CNAME')) add('/CNAME', domain + '\n');
 
 rmSync('_site', { recursive: true, force: true });
 for (const [path, contents] of files) {

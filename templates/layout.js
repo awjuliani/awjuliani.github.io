@@ -52,6 +52,16 @@ export function layout(site, path, body, heading = navigation[path]) {
   <meta name="description" content="${escape(site.description)}">
   <meta name="author" content="${escape(site.name)}">
   ${path === '/404.html' ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${url}">`}
+  ${path === '/404.html' ? '' : `<script>
+    // Preserve this working copy while a visitor still has the old DNS or lacks HTTPS.
+    if (location.hostname === 'awjuliani.github.io') {
+      const destination = document.querySelector('link[rel="canonical"]').href;
+      const logo = new Image();
+      logo.onload = () => location.replace(destination + location.search + location.hash);
+      logo.src = 'https://arthurjuliani.com/assets/branching-mind.svg';
+      setTimeout(() => { logo.onload = null }, 4000);
+    }
+  </script>`}
   <link rel="icon" type="image/svg+xml" href="/assets/branching-mind.svg">
   <link rel="alternate" type="application/atom+xml" href="/feed.xml" title="Writing">
   <meta property="og:site_name" content="${escape(name)}">
@@ -79,6 +89,7 @@ export function layout(site, path, body, heading = navigation[path]) {
 </head>
 <body>
   <a href="#main" class="skip">Skip to content</a>
+  ${path === '/404.html' ? '' : `<noscript><p class="wrap"><a href="${url}">Visit this page on arthurjuliani.com</a></p></noscript>`}
   <header class="bar wrap">
     <a href="/" aria-label="${escape(name)}, home" class="mark">
       ${logo}${home ? '' : `<span>${escape(name)}</span>`}

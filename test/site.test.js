@@ -31,6 +31,19 @@ test('main pages contain HTML and can be read without a client renderer', () => 
   assert.equal(existsSync('_site/CNAME'), existsSync('CNAME'));
 });
 
+test('only the personal pages forward to their canonical URLs', () => {
+  assert.ok(!existsSync('_site/CNAME'));
+  assert.doesNotMatch(output('/404.html'), /location\.replace/);
+  for (const [, url] of output('/sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)) {
+    const { origin, pathname } = new URL(url);
+    assert.equal(origin, 'https://arthurjuliani.com');
+    const page = output(pathname);
+    assert.ok(page.includes(`rel="canonical" href="${url}"`));
+    assert.ok(page.includes("location.hostname === 'awjuliani.github.io'"));
+    assert.ok(page.includes('location.replace(destination + location.search + location.hash)'));
+  }
+});
+
 test('all local links, scripts, styles and images resolve', () => {
   for (const file of readdirSync('_site', { recursive: true }).filter(f => f.endsWith('.html'))) {
     const html = output('/' + file);

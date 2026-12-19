@@ -1,4 +1,6 @@
-# Arthur W. Juliani’s website
+# Legacy links for Arthur W. Juliani’s website
+
+**Make website edits in [awjuliani/arthurjuliani.com](https://github.com/awjuliani/arthurjuliani.com) on main.** This repository keeps the old personal pages available as fallbacks. Their redirects preserve the page, query and fragment once the visitor can reach the new site over HTTPS. Project paths and the 404 page have no redirect. Keep this repository’s GitHub Pages custom domain blank to avoid moving project sites.
 
 Node generates plain HTML in `_site/`. No Ruby, Jekyll, database, or browser framework is required. The site runs on GitHub Pages.
 
@@ -62,6 +64,6 @@ The Writing page groups posts by year. Older entries without an image use a comp
 - [templates/](templates/) contains the layout, page markup, and inline icons. [style.css](style.css) and [script.js](script.js) handle layout and browser interactions.
 - [scripts/](scripts/) contains the optional feed import. [preview.js](preview.js) serves only the generated files on the local machine.
 
-The default site address is `https://awjuliani.github.io`. When the domain migration is ready, set the GitHub Pages custom domain and add a root `CNAME` containing `arthurjuliani.com`. The build uses this hostname for canonical links, the feed, and the sitemap. The workflow also preserves a CNAME set directly on the publishing branch. DNS and HTTPS are managed separately.
+The user site remains at `https://awjuliani.github.io`. Only the separate website project publishes a `CNAME` file.
 
 The earlier site used the [al-folio](https://github.com/alshedivat/al-folio) theme. Its license is retained in [LICENSE](LICENSE).
