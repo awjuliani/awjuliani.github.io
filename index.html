@@ -100,48 +100,57 @@
       <h2>Selected work</h2>
       <div class="filters" role="group" aria-label="Filter selected work">
         <button value="" aria-pressed="true">All</button>
-        <button value="publications" aria-pressed="false">Publications</button>
-        <button value="projects" aria-pressed="false">Projects</button>
-        <button value="writing" aria-pressed="false">Writing</button>
+        <button value="paper" aria-pressed="false">Publications</button>
+        <button value="project" aria-pressed="false">Projects</button>
+        <button value="essay" aria-pressed="false">Writing</button>
       </div>
     </div>
-    <div class="cards" aria-live="polite">
-      <a class="publications" href="https://arxiv.org/abs/2602.11368">
-    <div class="cover"><img loading="lazy" src="/assets/img/publication_preview/manifold-illustration.png" alt=""></div>
-    <div class="meta">paper <span>Preprint · 2026</span></div>
-    <h3>The Manifold of the Absolute: Religious Perennialism as Generative Inference</h3>
+    <div class="cards grouped" aria-live="polite" style="--rows:2; --columns:3">
+      <div class="work-group" data-type="paper" role="group" aria-label="Papers">
+        <div class="group-title" aria-hidden="true">Papers</div>
+        <a class="publications" href="https://proceedings.neurips.cc/paper_files/paper/2024/hash/ce7984e36d58659211a8dc7d5457cd6f-Abstract-Conference.html">
+    <div class="cover"><img loading="lazy" src="/assets/img/publication_preview/plasticity-illustration.png" alt=""></div>
+    <div class="meta"><span class="work-type">paper</span><span>2024</span></div>
+    <h3>A Study of Plasticity Loss in On-Policy Deep Reinforcement Learning</h3>
     
   </a>
-      <a class="projects" href="https://github.com/awjuliani/neuro-nav">
-    <div class="cover"><img loading="lazy" src="/assets/img/creations/neuro-nav.jpg" alt=""></div>
-    <div class="meta">project <span>Open source</span></div>
-    <h3>Neuro-Nav</h3>
-    <p>A library for neurally-plausible reinforcement learning research, focusing on navigation and spatial cognition.</p>
-  </a>
-      <a class="writing" href="https://awjuliani.medium.com/five-ways-drugs-can-change-synaptic-signaling-aa56fc238afa">
-    <div class="cover"><img loading="lazy" src="/assets/img/writing/aa56fc238afa.png" alt=""></div>
-    <div class="meta">essay <span>Aug 2026</span></div>
-    <h3>Five Ways Drugs Can Change Synaptic Signaling</h3>
-    
-  </a>
-      <a class="publications" href="https://academic.oup.com/nc/article/2024/1/niae005/7635306">
+        <a class="publications" href="https://academic.oup.com/nc/article/2024/1/niae005/7635306">
     <div class="cover"><img loading="lazy" src="/assets/img/publication_preview/deep-canals-illustration.png" alt=""></div>
-    <div class="meta">paper <span>2024</span></div>
+    <div class="meta"><span class="work-type">paper</span><span>2024</span></div>
     <h3>Deep CANALs: A Deep Learning Approach to Refining the Canalization Theory of Psychopathology</h3>
     
   </a>
-      <a class="projects" href="https://metaphysicsquiz.com/">
+      </div>
+      <div class="work-group" data-type="project" role="group" aria-label="Projects">
+        <div class="group-title" aria-hidden="true">Projects</div>
+        <a class="projects" href="https://github.com/awjuliani/neuro-nav">
+    <div class="cover"><img loading="lazy" src="/assets/img/creations/neuro-nav.jpg" alt=""></div>
+    <div class="meta"><span class="work-type">project</span><span>Open source</span></div>
+    <h3>Neuro-Nav</h3>
+    <p>A library for neurally-plausible reinforcement learning research, focusing on navigation and spatial cognition.</p>
+  </a>
+        <a class="projects" href="https://metaphysicsquiz.com/">
     <div class="cover"><img loading="lazy" src="/assets/img/creations/metaphysics-quiz.jpg" alt=""></div>
-    <div class="meta">project <span>Interactive</span></div>
+    <div class="meta"><span class="work-type">project</span><span>Interactive</span></div>
     <h3>What’s Your Metaphysics?</h3>
     <p>A metaphysics quiz, catalog and interactive map. Answer 11 questions to find your closest matches among 44 philosophical systems.</p>
   </a>
-      <a class="writing" href="https://awjuliani.medium.com/can-machine-learning-help-explain-mysticism-57e6a104b9b0">
-    <div class="cover"><img loading="lazy" src="/assets/img/writing/57e6a104b9b0.jpg" alt=""></div>
-    <div class="meta">essay <span>Feb 2026</span></div>
-    <h3>Can Machine Learning Help Explain Mysticism?</h3>
+      </div>
+      <div class="work-group" data-type="essay" role="group" aria-label="Essays">
+        <div class="group-title" aria-hidden="true">Essays</div>
+        <a class="writing" href="https://awjuliani.medium.com/beyond-sycophancy-chatbots-delusions-and-the-narcissistic-enclosure-e905258c0868">
+    <div class="cover"><img loading="lazy" src="/assets/img/writing/e905258c0868.jpg" alt=""></div>
+    <div class="meta"><span class="work-type">essay</span><span>Dec 2025</span></div>
+    <h3>Beyond Sycophancy: Chatbots, Delusions, and the Narcissistic Enclosure</h3>
     
   </a>
+        <a class="writing" href="https://awjuliani.medium.com/an-introduction-to-adaptive-narrative-control-theory-159ac0f1015b">
+    <div class="cover"><img loading="lazy" src="/assets/img/writing/159ac0f1015b.jpg" alt=""></div>
+    <div class="meta"><span class="work-type">essay</span><span>Jun 2025</span></div>
+    <h3>An Introduction to Adaptive Narrative Control Theory</h3>
+    
+  </a>
+      </div>
     </div>
   </section>
   </main>
