@@ -6,6 +6,7 @@ import bibtex from '@orcid/bibtex-parse-js';
 import { layout, escape as e } from './templates/layout.js';
 import { about, homepage, projects, publications, redirect, row, talks, writing } from './templates/pages.js';
 import { postPath } from './scripts/medium.js';
+import { readingGroups } from './templates/books.js';
 
 const read = file => readFileSync(file, 'utf8');
 const data = name => parse(read('content/' + name + '.yml'));
@@ -32,7 +33,6 @@ function publication({ citationKey: id, entryTags: fields }) {
 const papers = bibtex.toJSON(read('content/publications.bib'))
   .filter(entry => entry.entryTags).map(publication).sort((a, b) => b.year - a.year);
 const { projects: software } = data('projects');
-const { groups } = data('reading-groups');
 const posts = data('writing').sort((a, b) => Date.parse(b.date) - Date.parse(a.date));
 const collections = { paper: papers, project: software, essay: posts };
 
@@ -66,8 +66,7 @@ page('/about/', about(site, marked.parse(read('content/about.md'))));
 page('/publications/', publications(papers));
 page('/projects/', projects(software));
 page('/talks/', talks(data('talks').talks));
-page('/groups/', `<p>Books I’ve read with friends in online reading groups I’ve co-organized since 2020.</p>
-  <div class="list">${groups.map(g => row(g.wikipedia, g.year, g.title, e(g.author))).join('\n')}</div>`);
+page('/groups/', readingGroups(data('reading-groups').books));
 const profiles = {
   Email: site.links.Email.replace('mailto:', ''), CV: 'Curriculum vitae (PDF)',
   'Google Scholar': 'Publications and citations', LinkedIn: site.name
@@ -78,10 +77,10 @@ page('/404.html', '<p>We couldn’t find this page. <a href="/">Return home</a>.
 
 page('/blog/', writing(site, posts));
 for (const year of new Set(posts.map(p => p.date.slice(0, 4)))) {
-  page('/blog/' + year + '/', writing(site, posts.filter(p => p.date.startsWith(year))), 'Writing · ' + year);
+  page('/blog/' + year + '/', writing(site, posts, year), 'Writing · ' + year);
 }
 // Keep Jekyll's second page and individual post URLs working.
-page('/blog/page/2/', writing(site, posts.slice(5)), 'Earlier writing');
+page('/blog/page/2/', writing(site, posts.slice(5), 'earlier'), 'Earlier writing');
 for (const post of posts) add(postPath(post), redirect(post));
 add('/blog/archive.yml', read('content/writing.yml'));
 

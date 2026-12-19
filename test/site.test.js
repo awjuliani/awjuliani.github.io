@@ -54,6 +54,36 @@ test('talk previews link each thumbnail and summary to the right recording', () 
   assert.doesNotMatch(minimal, /undefined|<p>/);
 });
 
+test('the writing archive links every post, its year and the wider Medium profile', () => {
+  const archive = output('/blog/');
+  const posts = data('writing');
+  assert.ok(archive.includes(`href="${data('site').links.Medium}">Browse all my writing`));
+  for (const year of new Set(posts.map(post => post.date.slice(0, 4)))) {
+    const path = '/blog/' + year + '/';
+    assert.ok(archive.includes(`href="${path}"`));
+    const page = output(path);
+    for (const post of posts) {
+      const link = `href="${escape(post.link)}"`;
+      assert.ok(archive.includes(link), post.title);
+      assert.equal(page.includes(link), post.date.startsWith(year), post.title);
+    }
+  }
+  const parts = [...archive.matchAll(/<small>Part ([\d.]+)<\/small>/g)].map(m => Number(m[1]));
+  assert.deepEqual(parts, [0, 1, 1.5, 2, 3, 4, 5, 6, 7, 8]);
+});
+
+test('the bookshelf includes each reading and distinguishes personal and hosted groups', () => {
+  const html = output('/groups/');
+  const { books } = data('reading-groups');
+  for (const book of books) {
+    const entry = html.split(`href="${escape(book.wikipedia)}"`)[1]?.split('</a>')[0];
+    assert.ok(entry?.includes(escape(book.title)), book.title);
+    assert.ok(entry.includes(escape(book.author)));
+    assert.equal(entry.match(/class="reading"/g)?.length, book.readings.length);
+  }
+  assert.match(html, /2026<\/time> · Catherine Project<strong>Group leader<\/strong><\/span><span class="reading"><time>2024<\/time> · Personal group/);
+});
+
 test('selected work uses configured references and invalid references fail the build', () => {
   const selected = output('/').split('id="selected"')[1].split('</section>')[0];
   assert.equal(selected.match(/<h3>/g)?.length, data('featured').length);

@@ -127,11 +127,37 @@ export function talks(items) {
   }).join('\n')}</div>`;
 }
 
-export function writing(site, posts) {
-  return `<p>Essays on <a href="${e(site.links.Medium)}">Medium</a>.</p>
-    <div class="list illustrated writing">
-      ${posts.map(p => row(p.link, date(p, { dateStyle: 'long' }), p.title, '', p.image, p.framing)).join('\n      ')}
-    </div>`;
+function writingYear(year, posts, showYear) {
+  const lessons = posts.filter(p => p.part != null).sort((a, b) => a.part - b.part);
+  const articles = posts.filter(p => p.part == null);
+  const entries = articles.map(p => p.image
+    ? row(p.link, date(p, { dateStyle: 'long' }), p.title, '', p.image, p.framing)
+    : shortEntry(p, date(p, { month: 'short', day: 'numeric' }), p.title));
+  const series = lessons.length ? `
+    <h3>Simple Reinforcement Learning with TensorFlow</h3>
+    ${lessons.map(p => shortEntry(p, 'Part ' + p.part, p.title.replace(/^.*?Part [\d.]+(?: - |: )/, ''))).join('\n')}` : '';
+  return `<section class="writing-year">
+    ${showYear ? `<h2>${e(year)}</h2>` : ''}
+    <div class="list illustrated writing">${entries.join('\n')}${series}</div>
+  </section>`;
+}
+
+function shortEntry(post, label, title) {
+  return `<a class="short-entry" href="${e(post.link)}">
+    <small>${e(label)}</small><span>${e(title)}</span>${icon('out')}
+  </a>`;
+}
+
+export function writing(site, posts, selected = '') {
+  const years = [...new Set(posts.map(p => p.date.slice(0, 4)))];
+  const visible = years.includes(selected) ? [selected] : years;
+  const links = ['', ...years].map(year =>
+    `<a href="/blog/${year ? year + '/' : ''}"${selected === year ? ' aria-current="page"' : ''}>${year || 'All years'}</a>`);
+  const medium = `<a href="${e(site.links.Medium)}">Browse all my writing on Medium ${icon('out')}</a>`;
+  return `<p class="writing-intro">A selection of my essays and tutorials. ${medium}</p>
+    <div class="years" role="navigation" aria-label="Writing by year">${links.join(' ')}</div>
+    ${visible.map(year => writingYear(year, posts.filter(p => p.date.startsWith(year)), year !== selected)).join('\n')}
+    <p class="writing-more">${medium}</p>`;
 }
 
 export function redirect(post) {

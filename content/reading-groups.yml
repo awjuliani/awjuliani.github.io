@@ -1,63 +1,75 @@
-# Reading Groups - Online reading groups co-organized since 2020
-# Each entry includes the book/text read, author, year of group, genre, and Wikipedia link
-
-groups:
-  - title: "The Phenomenology of Perception"
-    author: "Maurice Merleau-Ponty"
-    year: 2026
-    genre: "philosophy"
-    wikipedia: "https://en.wikipedia.org/wiki/The_Phenomenology_of_Perception"
-
-  - title: "The Brothers Karamazov"
-    author: "Fyodor Dostoevsky"
-    year: 2025
-    genre: "literature"
-    wikipedia: "https://en.wikipedia.org/wiki/The_Brothers_Karamazov"
-
-  - title: "Gravity & Grace"
-    author: "Simone Weil"
-    year: 2024
-    genre: "philosophy"
-    wikipedia: "https://en.wikipedia.org/wiki/Gravity_and_Grace"
-
-  - title: "Four Quartets"
-    author: "T.S. Eliot"
-    year: 2024
-    genre: "poetry"
-    wikipedia: "https://en.wikipedia.org/wiki/Four_Quartets"
-
-  - title: "Ethics"
-    author: "Baruch Spinoza"
-    year: 2023
-    genre: "philosophy"
-    wikipedia: "https://en.wikipedia.org/wiki/Ethics_(Spinoza)"
-
-  - title: "Anna Karenina"
-    author: "Leo Tolstoy"
-    year: 2022
-    genre: "literature"
-    wikipedia: "https://en.wikipedia.org/wiki/Anna_Karenina"
-
-  - title: "Anti-Oedipus"
-    author: "Gilles Deleuze and Félix Guattari"
-    year: 2022
-    genre: "philosophy"
-    wikipedia: "https://en.wikipedia.org/wiki/Anti-Oedipus"
-
-  - title: "Totality & Infinity"
-    author: "Emmanuel Levinas"
-    year: 2021
-    genre: "philosophy"
-    wikipedia: "https://en.wikipedia.org/wiki/Totality_and_Infinity"
-
-  - title: "The Hour of the Star"
-    author: "Clarice Lispector"
-    year: 2021
-    genre: "literature"
-    wikipedia: "https://en.wikipedia.org/wiki/The_Hour_of_the_Star"
-
-  - title: "Being & Time"
-    author: "Martin Heidegger"
-    year: 2020
-    genre: "philosophy"
-    wikipedia: "https://en.wikipedia.org/wiki/Being_and_Time"
+# Each book has one or more readings. Omit host for personal groups.
+books:
+  - title: Gravity and Grace
+    author: Simone Weil
+    genre: philosophy
+    wikipedia: https://en.wikipedia.org/wiki/Simone_Weil#Gravity_and_Grace
+    motif: feather
+    readings:
+      - year: 2026
+        host: Catherine Project
+        role: Group leader
+      - year: 2024
+  - title: The Phenomenology of Perception
+    author: Maurice Merleau-Ponty
+    genre: philosophy
+    wikipedia: https://en.wikipedia.org/wiki/Phenomenology_of_Perception
+    motif: eye
+    readings:
+      - year: 2026
+  - title: The Brothers Karamazov
+    author: Fyodor Dostoevsky
+    genre: literature
+    wikipedia: https://en.wikipedia.org/wiki/The_Brothers_Karamazov
+    motif: domes
+    readings:
+      - year: 2025
+  - title: Four Quartets
+    author: T.S. Eliot
+    genre: poetry
+    wikipedia: https://en.wikipedia.org/wiki/Four_Quartets
+    motif: quartet
+    readings:
+      - year: 2024
+  - title: Ethics
+    author: Baruch Spinoza
+    genre: philosophy
+    wikipedia: https://en.wikipedia.org/wiki/Ethics_(Spinoza)
+    motif: compass
+    readings:
+      - year: 2023
+  - title: Anna Karenina
+    author: Leo Tolstoy
+    genre: literature
+    wikipedia: https://en.wikipedia.org/wiki/Anna_Karenina
+    motif: train
+    readings:
+      - year: 2022
+  - title: Anti-Oedipus
+    author: Gilles Deleuze and Félix Guattari
+    genre: philosophy
+    wikipedia: https://en.wikipedia.org/wiki/Anti-Oedipus
+    motif: gears
+    readings:
+      - year: 2022
+  - title: Totality & Infinity
+    author: Emmanuel Levinas
+    genre: philosophy
+    wikipedia: https://en.wikipedia.org/wiki/Totality_and_Infinity
+    motif: infinity
+    readings:
+      - year: 2021
+  - title: The Hour of the Star
+    author: Clarice Lispector
+    genre: literature
+    wikipedia: https://en.wikipedia.org/wiki/The_Hour_of_the_Star
+    motif: star
+    readings:
+      - year: 2021
+  - title: Being & Time
+    author: Martin Heidegger
+    genre: philosophy
+    wikipedia: https://en.wikipedia.org/wiki/Being_and_Time
+    motif: hourglass
+    readings:
+      - year: 2020

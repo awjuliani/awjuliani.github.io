@@ -33,6 +33,8 @@ Open [the local site](http://127.0.0.1:4000/). After an edit, run `npm run build
 
 **Add a talk.** Set the `title` and YouTube video `id` in `talks.yml`. Optionally include the `event` with year, a quoted `duration` such as `"15:30"`, and a one-sentence `description`. The page uses `assets/img/talks/<id>.jpg` when available and otherwise loads the thumbnail from YouTube.
 
+**Add a reading group.** In `reading-groups.yml`, put the most recent book first. For a repeat reading, add a new `year` at the top of the book’s `readings` list. Personal groups only need a year. Include `host` and `role` for an organization. The optional `motif` selects a cover ornament from `templates/books.js` and defaults to a star.
+
 **Feature an item.** Add or move a line in `featured.yml`. The homepage groups papers, projects, and essays in that order. Entries within each group follow the file order. Use a BibTeX citation key, project ID, or Medium post ID. An optional `label` overrides the default date or project type.
 
 ```yaml
@@ -51,6 +53,8 @@ Medium supplies a rolling feed. The importer merges new entries with the checked
 Run `npm run refresh` to add recent entries to `content/writing.yml` locally. Commit that file when featuring an essay, customizing its metadata or keeping a local copy. New posts use Medium’s thumbnail URL by default. To use a local image, put it in `assets/img/writing/` and update the entry’s `image` path. Keep `id`, `slug`, and publication year stable.
 
 Writing thumbnails use a centered 3:2 crop by default. In `content/writing.yml`, add `framing: contain` to show a complete diagram or title slide, or use `framing: top` or `framing: bottom` to keep an off-center subject visible. These settings only affect the Writing archive.
+
+The Writing page groups posts by year. Older entries without an image use a compact date and title. The 2016 TensorFlow tutorials use a numeric `part` to keep the lessons in sequence. To add an older article by hand, copy an entry and set its Medium ID, original title, publication date, slug and link. The build generates the year links automatically.
 
 ## Implementation
 
