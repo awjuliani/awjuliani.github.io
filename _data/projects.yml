@@ -52,10 +52,10 @@ projects:
       - visualization
       - javascript
 
-  - title: "Metaphysics Quiz"
-    description: "Discover your philosophical worldview across 8 dimensions and match with 40 major philosophical systems."
+  - title: "What’s Your Metaphysics?"
+    description: "A metaphysics quiz, catalog and interactive map. Answer 11 questions to find your closest matches among 44 philosophical systems."
     image: "/assets/img/creations/metaphysics-quiz.jpg"
-    link: "https://awjuliani.github.io/metaphysics-quiz"
+    link: "https://metaphysicsquiz.com/"
     link_type: "website"
     tags:
       - philosophy
