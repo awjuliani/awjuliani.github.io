@@ -36,6 +36,7 @@ function selected(type, entry, collections) {
 
 export function homepage(site, featured, collections) {
   const links = { Email: 'mail', CV: 'file', 'Google Scholar': 'school', GitHub: 'github' };
+  const handle = '@' + new URL(site.links.X).pathname.split('/')[1];
   const groups = new Map();
   for (const entry of featured) {
     const keys = Object.keys(types).filter(key => entry[key]);
@@ -58,6 +59,7 @@ export function homepage(site, featured, collections) {
       <div class="links">
         ${Object.entries(links).map(([label, symbol]) =>
           `<a href="${e(site.links[label])}">${icon(symbol)}${label}</a>`).join('\n        ')}
+        <a class="x-profile" href="${e(site.links.X)}" aria-label="${e(handle)} on X">${icon('x')}<span>${e(handle)}</span></a>
       </div>
     </div>
   </section>
