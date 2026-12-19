@@ -6,19 +6,29 @@
   <title>Projects | Arthur W. Juliani, PhD</title>
   <meta name="description" content="Research, writing, and software by Arthur Juliani on consciousness, cognition, mental health, and artificial intelligence.">
   <meta name="author" content="Arthur W. Juliani">
-  <link rel="canonical" href="https://awjuliani.github.io/projects/">
+  <link rel="canonical" href="https://arthurjuliani.com/projects/">
+  <script>
+    // Preserve this working copy while a visitor still has the old DNS or lacks HTTPS.
+    if (location.hostname === 'awjuliani.github.io') {
+      const destination = document.querySelector('link[rel="canonical"]').href;
+      const logo = new Image();
+      logo.onload = () => location.replace(destination + location.search + location.hash);
+      logo.src = 'https://arthurjuliani.com/assets/branching-mind.svg';
+      setTimeout(() => { logo.onload = null }, 4000);
+    }
+  </script>
   <link rel="icon" type="image/svg+xml" href="/assets/branching-mind.svg">
   <link rel="alternate" type="application/atom+xml" href="/feed.xml" title="Writing">
   <meta property="og:site_name" content="Arthur W. Juliani, PhD">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Projects | Arthur W. Juliani, PhD">
   <meta property="og:description" content="Research, writing, and software by Arthur Juliani on consciousness, cognition, mental health, and artificial intelligence.">
-  <meta property="og:url" content="https://awjuliani.github.io/projects/">
-  <meta property="og:image" content="https://awjuliani.github.io/assets/img/og-card.png">
+  <meta property="og:url" content="https://arthurjuliani.com/projects/">
+  <meta property="og:image" content="https://arthurjuliani.com/assets/img/og-card.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Projects | Arthur W. Juliani, PhD">
   <meta name="twitter:description" content="Research, writing, and software by Arthur Juliani on consciousness, cognition, mental health, and artificial intelligence.">
-  <meta name="twitter:image" content="https://awjuliani.github.io/assets/img/og-card.png">
+  <meta name="twitter:image" content="https://arthurjuliani.com/assets/img/og-card.png">
   
   <script>
     // Apply appearance before the first paint.
@@ -40,6 +50,7 @@
 </head>
 <body>
   <a href="#main" class="skip">Skip to content</a>
+  <noscript><p class="wrap"><a href="https://arthurjuliani.com/projects/">Visit this page on arthurjuliani.com</a></p></noscript>
   <header class="bar wrap">
     <a href="/" aria-label="Arthur W. Juliani, PhD, home" class="mark">
       <svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" color="#b5460b" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" role="img" aria-label="Branching Mind · Arthur W. Juliani">
