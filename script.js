@@ -90,3 +90,11 @@ if (search) {
   search.addEventListener('input', filter);
   filter();
 }
+
+const libraryViews = document.querySelectorAll('.library-tools button');
+for (const button of libraryViews) {
+  button.onclick = () => {
+    for (const other of libraryViews) other.setAttribute('aria-pressed', other === button);
+    document.querySelector('.library').classList.toggle('shelf', button.value === 'shelf');
+  };
+}
