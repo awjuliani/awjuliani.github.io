@@ -1,15 +1,36 @@
 talks:
   - title: A Simple Machine Learning Perspective on Psychedelics and Neuroplasticity
     id: bRX80ByWT1A
+    event: Psychedelic Science 2025
+    duration: "15:30"
+    description: I use a simple machine learning model to explore how psychedelics might make it easier to revise old beliefs.
   - title: A dual-receptor model of serotonergic psychedelics
     id: Mzlyc1AYGlo
-  - title: Deep CANALs @ Active Inference Institute 2023
+    event: YouTube 2024
+    duration: "39:17"
+    description: Simulations show how activating two different serotonin receptors, 5-HT2A and 5-HT1A, could help the brain shift out of persistent patterns of activity.
+  - title: Deep CANALs
     id: aFwuucck7a8
-  - title: On the link between conscious function and general intelligence in humans and machines @ Consciousness Club Tokyo 2022
+    event: Active Inference Institute 2023
+    duration: "1:52:11"
+    description: Adam Safron and I discuss how beliefs become entrenched and why new evidence can sometimes fail to change them.
+  - title: On the link between conscious function and general intelligence in humans and machines
     id: 6jJEbyWiLhc
-  - title: The Perceiver Architecture is a Functional Global Workspace @ CogSci 2022
+    event: Consciousness Club Tokyo 2022
+    duration: "56:01"
+    description: I use our ability to revisit the past and imagine the future to explore what three theories of consciousness might offer AI research.
+  - title: The Perceiver Architecture is a Functional Global Workspace
     id: YOW2fqK3isQ
-  - title: Varieties of human-like AI @ CCN 2022
+    event: CogSci 2022
+    duration: "17:58"
+    description: Can a neural network use attention and working memory to share information in the way global workspace theory predicts?
+  - title: Varieties of human-like AI
     id: oqO6Xm4wjxo
-  - title: Unity ML-Agents Presentation @ PAPIs.io 2017
+    event: CCN 2022
+    duration: "1:38:38"
+    description: In this hands-on tutorial, Ida Momennejad and I use Neuro-Nav to compare how people and artificial agents learn to navigate.
+  - title: Unity ML-Agents Presentation
     id: rv224ozz7vo
+    event: PAPIs.io 2017
+    duration: "27:02"
+    description: I show how to turn Unity games and simulations into training environments for reinforcement learning agents.

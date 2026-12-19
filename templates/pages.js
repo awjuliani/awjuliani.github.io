@@ -117,6 +117,15 @@ export function publications(papers) {
     <p id="empty" role="status" hidden>No matching publications. Try a different title, author, or year.</p>`;
 }
 
+export function talks(items) {
+  return `<div class="list illustrated talks">${items.map(({ id, title, event, duration, description }) => {
+    const local = `/assets/img/talks/${id}.jpg`;
+    const image = existsSync('.' + local) ? local : `https://img.youtube.com/vi/${id}/hqdefault.jpg`;
+    const label = [event || 'YouTube', duration].filter(Boolean).join(' · ');
+    return row('https://www.youtube.com/watch?v=' + id, label, title, e(description || ''), image);
+  }).join('\n')}</div>`;
+}
+
 export function writing(site, posts) {
   return `<p>Essays on <a href="${e(site.links.Medium)}">Medium</a>.</p>
     <div class="list illustrated">

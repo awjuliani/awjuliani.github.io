@@ -4,7 +4,8 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { parse } from 'yaml';
 import { SaxesParser } from 'saxes';
 import { mergePosts, parseFeed, postPath } from '../scripts/medium.js';
-import { homepage, redirect } from '../templates/pages.js';
+import { homepage, redirect, talks } from '../templates/pages.js';
+import { escape } from '../templates/layout.js';
 
 const read = path => readFileSync(path, 'utf8');
 const data = name => parse(read(`content/${name}.yml`));
@@ -36,6 +37,21 @@ test('all local links, scripts, styles and images resolve', () => {
       }
     }
   }
+});
+
+test('talk previews link each thumbnail and summary to the right recording', () => {
+  const html = output('/talks/');
+  for (const { id, title, description } of data('talks').talks) {
+    const entry = html.split(`href="https://www.youtube.com/watch?v=${id}"`)[1]?.split('</a>')[0];
+    assert.ok(entry?.includes(`<h2>${escape(title)}</h2>`), id);
+    const local = `/assets/img/talks/${id}.jpg`;
+    const image = existsSync('.' + local) ? local : `https://img.youtube.com/vi/${id}/hqdefault.jpg`;
+    assert.ok(entry.includes(`src="${image}"`), id);
+    if (description) assert.ok(entry.includes(`<p>${escape(description)}</p>`), id);
+  }
+  const minimal = talks([{ id: 'example', title: 'New talk' }]);
+  assert.ok(minimal.includes('https://img.youtube.com/vi/example/hqdefault.jpg'));
+  assert.doesNotMatch(minimal, /undefined|<p>/);
 });
 
 test('selected work uses configured references and invalid references fail the build', () => {

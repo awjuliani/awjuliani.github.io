@@ -31,6 +31,8 @@ Open [the local site](http://127.0.0.1:4000/). After an edit, run `npm run build
 
 **Add a project.** Copy an existing block in `projects.yml`, give it a permanent `id`, and set its title, description, link, image path, and link type (`github` or `website`). The project grid crops to squares. The homepage uses 3:2 frames for all work.
 
+**Add a talk.** Set the `title` and YouTube video `id` in `talks.yml`. Optionally include the `event` with year, a quoted `duration` such as `"15:30"`, and a one-sentence `description`. The page uses `assets/img/talks/<id>.jpg` when available and otherwise loads the thumbnail from YouTube.
+
 **Feature an item.** Add or move a line in `featured.yml`. The homepage groups papers, projects, and essays in that order. Entries within each group follow the file order. Use a BibTeX citation key, project ID, or Medium post ID. An optional `label` overrides the default date or project type.
 
 ```yaml

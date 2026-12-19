@@ -4,7 +4,7 @@ import { parse } from 'yaml';
 import { marked } from 'marked';
 import bibtex from '@orcid/bibtex-parse-js';
 import { layout, escape as e } from './templates/layout.js';
-import { about, homepage, projects, publications, redirect, row, writing } from './templates/pages.js';
+import { about, homepage, projects, publications, redirect, row, talks, writing } from './templates/pages.js';
 import { postPath } from './scripts/medium.js';
 
 const read = file => readFileSync(file, 'utf8');
@@ -32,7 +32,6 @@ function publication({ citationKey: id, entryTags: fields }) {
 const papers = bibtex.toJSON(read('content/publications.bib'))
   .filter(entry => entry.entryTags).map(publication).sort((a, b) => b.year - a.year);
 const { projects: software } = data('projects');
-const { talks } = data('talks');
 const { groups } = data('reading-groups');
 const posts = data('writing').sort((a, b) => Date.parse(b.date) - Date.parse(a.date));
 const collections = { paper: papers, project: software, essay: posts };
@@ -66,8 +65,7 @@ page('/', homepage(site, data('featured'), collections));
 page('/about/', about(site, marked.parse(read('content/about.md'))));
 page('/publications/', publications(papers));
 page('/projects/', projects(software));
-page('/talks/', `<div class="list">${talks.map(t =>
-  row('https://www.youtube.com/watch?v=' + t.id, 'YouTube', t.title)).join('\n')}</div>`);
+page('/talks/', talks(data('talks').talks));
 page('/groups/', `<p>Books I’ve read with friends in online reading groups I’ve co-organized since 2020.</p>
   <div class="list">${groups.map(g => row(g.wikipedia, g.year, g.title, e(g.author))).join('\n')}</div>`);
 const profiles = {
