@@ -1,30 +1,59 @@
-# arthurjuliani.com
+# Arthur W. Juliani’s website
 
-The source for my personal website: publications, talks, projects, and links.
-Built with [Jekyll](https://jekyllrb.com/) and deployed to GitHub Pages by
-`.github/workflows/deploy.yml` on every push to `master`.
+Node generates plain HTML in `_site/`. No Ruby, Jekyll, database, or browser framework is required. The site runs on GitHub Pages.
 
-## Local development
+## Preview locally
 
-```bash
-bundle install
-bundle exec jekyll serve --livereload
+Use Node 22 or newer and npm. From this directory, run
+
+```sh
+npm ci
+npm run dev
 ```
 
-The site is then at <http://localhost:4000>.
+Open [the local site](http://127.0.0.1:4000/). After an edit, run `npm run build` in another terminal and refresh the browser. `npm test` rebuilds the site and checks the pages, links, images, feed, and featured entries. Neither command needs network access after installation. The build replaces `_site/` each time.
 
-## Where things live
+## Edit the site
 
-| Path | Contents |
-|---|---|
-| `_pages/` | The pages themselves (about, publications, talks, projects, socials, groups) |
-| `_bibliography/papers.bib` | Publications; `selected={true}` promotes an entry to the homepage |
-| `_data/projects.yml` | Project cards on `/projects/` |
-| `_data/groups.yml` | Reading groups on `/groups/` |
-| `_plugins/external-posts.rb` | Pulls blog posts from my Medium RSS feed at build time |
-| `_sass/` | Styles (`_creations.scss` holds the projects/talks/socials/groups pages) |
+| Change | File |
+| --- | --- |
+| Introduction, affiliation, contact links, analytics | [content/site.yml](content/site.yml) |
+| Full biography | [content/about.md](content/about.md) |
+| Homepage selections and order | [content/featured.yml](content/featured.yml) |
+| Publications | [content/publications.bib](content/publications.bib) |
+| Projects | [content/projects.yml](content/projects.yml) |
+| YouTube talks | [content/talks.yml](content/talks.yml) |
+| Reading groups | [content/reading-groups.yml](content/reading-groups.yml) |
+| Medium archive | [content/writing.yml](content/writing.yml) |
+| CV and About portrait | [assets/pdf/juliani_cv.pdf](assets/pdf/juliani_cv.pdf) and [assets/img/prof_pic.jpeg](assets/img/prof_pic.jpeg) |
 
-## Credit
+**Add a paper.** Paste its BibTeX entry into the bibliography. Use a unique citation key, title, author, year, and one of `html`, `url`, or `doi`. Write names with UTF-8 accents. The optional `preview` field names a file in `assets/img/publication_preview/`. Prefer a high-resolution PNG for diagrams. If a same-name JPEG exists, the small publication list can use it on low-density displays. The homepage always uses the specified original.
 
-Based on the [al-folio](https://github.com/alshedivat/al-folio) theme by Maruan
-Al-Shedivat and contributors, MIT licensed — see `LICENSE`.
+**Add a project.** Copy an existing block in `projects.yml`, give it a permanent `id`, and set its title, description, link, image path, and link type (`github` or `website`). The project grid crops to squares. The homepage uses 3:2 frames for all work.
+
+**Feature an item.** Add or move a line in `featured.yml`. The keys are the BibTeX citation key, project ID, and Medium post ID respectively. An optional `label` overrides the default date or project type.
+
+```yaml
+- paper: juliani2026manifold
+  label: Preprint · 2026
+- project: neuro-nav
+- essay: aa56fc238afa
+```
+
+## Writing and publishing
+
+The [workflow](.github/workflows/deploy.yml) builds and tests pull requests. Pushes to `master` or `main`, manual runs, and a daily check at 09:23 UTC refresh Medium, run the tests, and publish the generated site to the existing `gh-pages` branch. GitHub Pages should serve the root of that branch. Google Analytics loads only in production builds.
+
+Medium supplies a rolling feed. The importer merges new entries with the checked-in archive and the previous deployment’s `blog/archive.yml`. A feed outage leaves existing posts available. Existing IDs keep their local titles, thumbnails and paths. Posts link to Medium, and older local article URLs still redirect there. Automatic imports update the published branch only.
+
+Run `npm run refresh` to add recent entries to `content/writing.yml` locally. Commit that file when featuring an essay, customizing its metadata or keeping a local copy. New posts use Medium’s thumbnail URL by default. To use a local image, put it in `assets/img/writing/` and update the entry’s `image` path. Keep `id`, `slug`, and publication year stable.
+
+## Implementation
+
+- [build.js](build.js) reads the source files, renders pages, and generates the sitemap, robots file, Atom feed, and redirects.
+- [templates/](templates/) contains the layout, page markup, and inline icons. [style.css](style.css) and [script.js](script.js) handle layout and browser interactions.
+- [scripts/](scripts/) contains the optional feed import. [preview.js](preview.js) serves only the generated files on the local machine.
+
+The default site address is `https://awjuliani.github.io`. When the domain migration is ready, set the GitHub Pages custom domain and add a root `CNAME` containing `arthurjuliani.com`. The build uses this hostname for canonical links, the feed, and the sitemap. The workflow also preserves a CNAME set directly on the publishing branch. DNS and HTTPS are managed separately.
+
+The earlier site used the [al-folio](https://github.com/alshedivat/al-folio) theme. Its license is retained in [LICENSE](LICENSE).

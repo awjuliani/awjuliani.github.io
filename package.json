@@ -1,0 +1,21 @@
+{
+  "name": "arthur-juliani-site",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node build.js",
+    "test": "npm run build && node --test",
+    "preview": "node preview.js",
+    "refresh": "node scripts/refresh.js",
+    "dev": "npm run build && npm run preview"
+  },
+  "dependencies": {
+    "@orcid/bibtex-parse-js": "0.0.25",
+    "marked": "18.4.2",
+    "saxes": "6.0.0",
+    "yaml": "2.9.1"
+  }
+}

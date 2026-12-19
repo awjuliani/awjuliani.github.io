@@ -1,0 +1,78 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import { parse } from 'yaml';
+import { SaxesParser } from 'saxes';
+import { mergePosts, parseFeed, postPath } from '../scripts/medium.js';
+import { homepage, redirect } from '../templates/pages.js';
+
+const read = path => readFileSync(path, 'utf8');
+const data = name => parse(read(`content/${name}.yml`));
+const output = route => read('_site' + route + (route.endsWith('/') ? 'index.html' : ''));
+
+test('main pages contain HTML and can be read without a client renderer', () => {
+  for (const path of ['/', '/about/', '/publications/', '/projects/', '/blog/', '/groups/', '/talks/', '/socials/']) {
+    const html = output(path);
+    assert.match(html, /<h1[ >]/);
+    assert.match(html, /<link rel="canonical"/);
+    assert.doesNotMatch(html, /content="noindex"|(?:src|href)="[^"]*(?:_proposal|content\.js|bootstrap|jquery)/i);
+  }
+  assert.doesNotMatch(output('/'), /prof_pic/);
+  assert.match(output('/about/'), /prof_pic/);
+  assert.ok(output('/').includes(data('site').degree));
+  assert.ok(existsSync('_site/.nojekyll'));
+  assert.match(output('/404.html'), /noindex/);
+  assert.equal(existsSync('_site/CNAME'), existsSync('CNAME'));
+});
+
+test('all local links, scripts, styles and images resolve', () => {
+  for (const file of readdirSync('_site', { recursive: true }).filter(f => f.endsWith('.html'))) {
+    const html = output('/' + file);
+    for (const [, value] of html.matchAll(/\b(?:href|src|srcset)="([^"]+)"/g)) {
+      for (const url of value.split(/,\s+(?=\/)/)) {
+        if (!url.startsWith('/')) continue;
+        const path = url.split(/[?# ]/)[0];
+        assert.ok(existsSync('_site' + path + (path.endsWith('/') ? 'index.html' : '')), file + ' → ' + path);
+      }
+    }
+  }
+});
+
+test('selected work uses configured references and invalid references fail the build', () => {
+  const selected = output('/').split('id="selected"')[1].split('</section>')[0];
+  assert.equal(selected.match(/<h3>/g)?.length, data('featured').length);
+  assert.throws(() => homepage(data('site'), [{ paper: 'unknown' }], { paper: [] }), /featured.yml/);
+});
+
+test('feed, sitemap and legacy writing URLs are valid', () => {
+  const feed = output('/feed.xml');
+  const sitemap = output('/sitemap.xml');
+  for (const xml of [feed, sitemap]) new SaxesParser().write(xml).close();
+  for (const post of data('writing')) {
+    const path = postPath(post);
+    assert.ok(output(path).includes(post.link));
+    assert.ok(feed.includes(path.slice(0, -1)));
+    assert.ok(sitemap.includes('/blog/' + post.date.slice(0, 4) + '/'));
+    assert.ok(!sitemap.includes(path));
+  }
+  assert.match(output('/blog/page/2/'), /Earlier writing/);
+});
+
+test('Medium import preserves older links, handles duplicate titles and ignores embedded HTML', () => {
+  const fixture = `<rss><channel><item>
+    <title><![CDATA[What’s New?]]></title><guid>https://medium.com/p/aabbcc112233</guid>
+    <link>https://awjuliani.medium.com/new-aabbcc112233?source=rss</link>
+    <pubDate>Wed, 05 Aug 2026 13:36:01 GMT</pubDate>
+    <description><![CDATA[<img src="https://cdn-images-1.medium.com/max/1400/cover.png">]]></description>
+  </item></channel></rss>`;
+  const [post] = parseFeed(fixture);
+  assert.equal(post.slug, 'whats-new');
+  assert.equal(post.link, 'https://awjuliani.medium.com/new-aabbcc112233');
+  assert.equal(post.image, 'https://cdn-images-1.medium.com/max/640/cover.png');
+  const earlier = { ...post, id: 'abcde0123456', date: '2026-03-01' };
+  const merged = mergePosts([earlier], [post, { ...earlier, slug: 'changed' }]);
+  assert.deepEqual(merged.map(postPath), ['/blog/2026/whats-new-aabbcc112233/', '/blog/2026/whats-new/']);
+  assert.throws(() => parseFeed(fixture.replace('awjuliani.medium.com', 'other.example')));
+  assert.throws(() => parseFeed('<rss/>'));
+  assert.doesNotMatch(redirect({ ...post, title: '<script>bad()</script>' }), /<script>/);
+});
