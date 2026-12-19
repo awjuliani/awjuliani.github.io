@@ -70,8 +70,9 @@ const filters = document.querySelectorAll('.filters button');
 for (const button of filters) {
   button.onclick = () => {
     for (const other of filters) other.setAttribute('aria-pressed', other === button);
-    for (const card of document.querySelectorAll('#selected .cards a')) {
-      card.hidden = !!button.value && !card.classList.contains(button.value);
+    document.querySelector('#selected .cards').classList.toggle('grouped', !button.value);
+    for (const group of document.querySelectorAll('.work-group')) {
+      group.hidden = !!button.value && group.dataset.type !== button.value;
     }
   };
 }

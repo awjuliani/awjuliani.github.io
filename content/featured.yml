@@ -1,10 +1,11 @@
-# Homepage order. Use a BibTeX key, project id, or Medium post id.
-- paper: juliani2026manifold
-  label: Preprint · 2026
+# Order within each homepage category. Use a BibTeX key, project id, or Medium post id.
+- paper: juliani2024study
+- paper: juliani2023deep
+
 - project: neuro-nav
   label: Open source
-- essay: aa56fc238afa
-- paper: juliani2023deep
 - project: metaphysics-quiz
   label: Interactive
-- essay: 57e6a104b9b0
+
+- essay: e905258c0868
+- essay: 159ac0f1015b

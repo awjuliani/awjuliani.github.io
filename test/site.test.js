@@ -44,6 +44,16 @@ test('selected work uses configured references and invalid references fail the b
   assert.throws(() => homepage(data('site'), [{ paper: 'unknown' }], { paper: [] }), /featured.yml/);
 });
 
+test('All groups selected work by category and preserves the order within each group', () => {
+  const featured = [{ essay: 'story' }, { paper: 'second' }, { project: 'tool' }, { paper: 'first' }];
+  const item = id => ({ id, title: id, link: '/' + id, date: '2025-01-01', year: 2025 });
+  const html = homepage(data('site'), featured, {
+    paper: [item('first'), item('second')], project: [item('tool')], essay: [item('story')]
+  });
+  assert.deepEqual([...html.matchAll(/data-type="(\w+)"/g)].map(m => m[1]), ['paper', 'project', 'essay']);
+  assert.deepEqual([...html.matchAll(/<h3>(.*?)<\/h3>/g)].map(m => m[1]), ['second', 'first', 'tool', 'story']);
+});
+
 test('feed, sitemap and legacy writing URLs are valid', () => {
   const feed = output('/feed.xml');
   const sitemap = output('/sitemap.xml');

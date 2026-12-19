@@ -31,13 +31,13 @@ Open [the local site](http://127.0.0.1:4000/). After an edit, run `npm run build
 
 **Add a project.** Copy an existing block in `projects.yml`, give it a permanent `id`, and set its title, description, link, image path, and link type (`github` or `website`). The project grid crops to squares. The homepage uses 3:2 frames for all work.
 
-**Feature an item.** Add or move a line in `featured.yml`. The keys are the BibTeX citation key, project ID, and Medium post ID respectively. An optional `label` overrides the default date or project type.
+**Feature an item.** Add or move a line in `featured.yml`. The homepage groups papers, projects, and essays in that order. Entries within each group follow the file order. Use a BibTeX citation key, project ID, or Medium post ID. An optional `label` overrides the default date or project type.
 
 ```yaml
-- paper: juliani2026manifold
-  label: Preprint · 2026
+- paper: juliani2024study
 - project: neuro-nav
-- essay: aa56fc238afa
+  label: Open source
+- essay: e905258c0868
 ```
 
 ## Writing and publishing

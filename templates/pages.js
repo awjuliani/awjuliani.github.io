@@ -19,16 +19,16 @@ function cover(item) {
 }
 
 const types = { paper: 'Publications', project: 'Projects', essay: 'Writing' };
+const headings = { paper: 'Papers', project: 'Projects', essay: 'Essays' };
 
-function selected(entry, collections) {
-  const type = Object.keys(types).find(key => entry[key]);
+function selected(type, entry, collections) {
   const item = collections[type]?.find(item => item.id === String(entry[type]));
   if (!item) throw new Error('Unknown entry in content/featured.yml: ' + JSON.stringify(entry));
   const label = entry.label ?? (type === 'essay' ? date(item, { month:'short', year:'numeric' })
     : item.year ?? (item.link_type === 'github' ? 'Open source' : 'Website'));
   return `<a class="${types[type].toLowerCase()}" href="${e(item.link)}">
     ${cover(item)}
-    <div class="meta">${type} <span>${e(label)}</span></div>
+    <div class="meta"><span class="work-type">${type}</span><span>${e(label)}</span></div>
     <h3>${e(item.title)}</h3>
     ${item.description ? `<p>${e(item.description)}</p>` : ''}
   </a>`;
@@ -36,7 +36,16 @@ function selected(entry, collections) {
 
 export function homepage(site, featured, collections) {
   const links = { Email: 'mail', CV: 'file', 'Google Scholar': 'school', GitHub: 'github' };
-  const categories = Object.entries(types).filter(([key]) => featured.some(entry => entry[key]));
+  const groups = new Map();
+  for (const entry of featured) {
+    const keys = Object.keys(types).filter(key => entry[key]);
+    if (keys.length !== 1) throw new Error('Expected one paper, project or essay per featured.yml entry');
+    const [type] = keys;
+    if (!groups.has(type)) groups.set(type, []);
+    groups.get(type).push(selected(type, entry, collections));
+  }
+  const categories = Object.keys(types).filter(type => groups.has(type));
+  const rows = Math.max(0, ...categories.map(type => groups.get(type).length));
   return `<section class="intro" aria-label="Introduction">
     <div class="identity">
       ${name(site)}
@@ -57,12 +66,15 @@ export function homepage(site, featured, collections) {
       <h2>Selected work</h2>
       <div class="filters" role="group" aria-label="Filter selected work">
         <button value="" aria-pressed="true">All</button>
-        ${categories.map(([,label]) =>
-          `<button value="${label.toLowerCase()}" aria-pressed="false">${label}</button>`).join('\n        ')}
+        ${categories.map(type =>
+          `<button value="${type}" aria-pressed="false">${types[type]}</button>`).join('\n        ')}
       </div>
     </div>
-    <div class="cards" aria-live="polite">
-      ${featured.map(entry => selected(entry, collections)).join('\n      ')}
+    <div class="cards grouped" aria-live="polite" style="--rows:${rows}; --columns:${categories.length}">
+      ${categories.map(type => `<div class="work-group" data-type="${type}" role="group" aria-label="${headings[type]}">
+        <div class="group-title" aria-hidden="true">${headings[type]}</div>
+        ${groups.get(type).join('\n        ')}
+      </div>`).join('\n      ')}
     </div>
   </section>`;
 }

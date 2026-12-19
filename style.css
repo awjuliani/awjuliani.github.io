@@ -58,7 +58,7 @@ h2 {font-size:clamp(32px,3vw,41px); letter-spacing:-.04em}
 .cards a :is(h2,h3) {overflow-wrap:anywhere}
 .cover {overflow:hidden; border-radius:5px; background:white; outline:1px solid #493d3017; outline-offset:-1px}
 .cover img {width:100%; display:block; aspect-ratio:3/2; object-fit:contain}
-.projects .cover img {object-fit:cover}
+.projects .cover img,.writing .cover img {object-fit:cover}
 .cards.projects .cover img {aspect-ratio:1}
 .cards a:is(:hover,:focus-visible) .cover {outline:2px solid var(--accent); outline-offset:-2px}
 .cards a:is(:hover,:focus-visible) :is(h2,h3) {color:var(--accent)}
@@ -72,8 +72,19 @@ h2 {font-size:clamp(32px,3vw,41px); letter-spacing:-.04em}
 .dark .cover img,.dark .thumbnail {filter:brightness(.9)}
 .dark .cover {background:#e6e6e6}
 .meta {display:flex; align-items:center; gap:10px; margin:17px 0 8px; font:12px/1.4 Menlo,monospace; letter-spacing:.065em; text-transform:uppercase; color:var(--accent)}
-.meta span {color:var(--sub); letter-spacing:0; text-transform:none}
-.meta span:before {content:"/"; margin-right:10px; opacity:.65}
+.meta span:last-child {color:var(--sub); letter-spacing:0; text-transform:none}
+.work-type:after {content:"/"; margin-left:10px; color:var(--sub); opacity:.65}
+.grouped .work-type {display:none}
+.work-group {display:contents}
+.group-title {display:none}
+.grouped .group-title {display:block; color:var(--accent); font-size:13px; font-weight:500; letter-spacing:.1em; text-transform:uppercase}
+@media(min-width:761px){
+  #selected .cards {--gutter:clamp(28px,3.6vw,52px); column-gap:var(--gutter); grid-template-columns:repeat(3,minmax(0,1fr))}
+  #selected .grouped {grid-template-columns:repeat(var(--columns),minmax(0,1fr)); grid-template-rows:auto repeat(var(--rows),auto); row-gap:16px}
+  .grouped .work-group {display:grid; grid-row:1/-1; grid-template-rows:subgrid; position:relative; min-width:0}
+  .grouped .work-group + .work-group::before {content:""; position:absolute; inset:0 auto 0 calc(var(--gutter) / -2); border-left:1px solid var(--rule)}
+  .grouped .work-group a + a {margin-top:20px}
+}
 h3,.cards h2 {font-size:25px; line-height:1.24; letter-spacing:-.023em}
 .cards p,.list p {font-size:15px; line-height:1.55; color:var(--sub); margin-top:8px}
 footer.wrap {padding:26px 0 36px; border-top:1px solid var(--line); font-size:14px; color:var(--sub); margin-top:55px}
@@ -180,11 +191,14 @@ input {display:block; font:inherit; padding:12px 15px; border:1px solid var(--ru
 }
 @media(max-width:760px){
   #selected .cards {gap:0; margin-top:2px}
+  #selected .grouped {margin-top:18px}
+  .grouped .work-group {display:block}
+  .grouped .work-group + .work-group {border-top:1px solid var(--rule); padding-top:20px; margin-top:6px}
   #selected .cards a {display:grid; grid-template-columns:minmax(0,1fr) 31%; gap:6px 14px; align-content:start; padding:19px 0; border-bottom:1px solid var(--line)}
   #selected .cards a:last-child {border-bottom:0}
   #selected .cover {grid-column:2; grid-row:1 / 3; align-self:start; margin-top:3px}
   #selected .meta {font-size:11px; margin:0; gap:7px}
-  #selected .meta span:before {margin-right:7px}
+  #selected .work-type:after {margin-left:7px}
   #selected h3 {font-size:21px; text-wrap:pretty}
   #selected .cards p {grid-column:1/-1; margin:0}
   .byline a {display:inline-block; text-wrap:balance}
