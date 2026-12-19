@@ -4,6 +4,7 @@
   slug: five-ways-drugs-can-change-synaptic-signaling
   link: https://awjuliani.medium.com/five-ways-drugs-can-change-synaptic-signaling-aa56fc238afa
   image: /assets/img/writing/aa56fc238afa.png
+  framing: contain
 - id: 57e6a104b9b0
   title: "Can Machine Learning Help Explain Mysticism?"
   date: 2026-02-24T15:01:12Z
@@ -16,12 +17,14 @@
   slug: a-simple-machine-learning-perspective-on-psychedelics-and-neuroplasticity
   link: https://awjuliani.medium.com/a-simple-machine-learning-perspective-on-psychedelics-and-neuroplasticity-bbb8cbbe1f11
   image: /assets/img/writing/bbb8cbbe1f11.png
+  framing: contain
 - id: a8a594b5fe8d
   title: "What’s Your Metaphysics?"
   date: 2026-01-08T01:14:48Z
   slug: whats-your-metaphysics
   link: https://awjuliani.medium.com/whats-your-metaphysics-a8a594b5fe8d
   image: /assets/img/writing/a8a594b5fe8d.jpg
+  framing: bottom
 - id: e905258c0868
   title: "Beyond Sycophancy: Chatbots, Delusions, and the Narcissistic Enclosure"
   date: 2025-12-16T19:37:55Z
@@ -34,6 +37,7 @@
   slug: the-dragon-kings-decision
   link: https://awjuliani.medium.com/the-dragon-kings-decision-2c4d39a75723
   image: /assets/img/writing/2c4d39a75723.png
+  framing: top
 - id: 159ac0f1015b
   title: "An Introduction to Adaptive Narrative Control Theory"
   date: 2025-06-05T17:53:51Z
