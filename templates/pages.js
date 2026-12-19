@@ -10,6 +10,10 @@ export function about(site, biography) {
     <img alt="${e(site.name)}" src="/assets/img/prof_pic.jpeg" width="140" height="140">
     ${name(site)}
     ${biography}
+    <div class="links">
+      <a href="${e(site.links.CV)}">${icon('file')}CV (PDF)</a>
+      <a href="${e(site.links['Google Scholar'])}">${icon('school')}Google Scholar</a>
+    </div>
   </div>`;
 }
 

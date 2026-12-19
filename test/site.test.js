@@ -20,6 +20,11 @@ test('main pages contain HTML and can be read without a client renderer', () => 
   }
   assert.doesNotMatch(output('/'), /prof_pic/);
   assert.match(output('/about/'), /prof_pic/);
+  for (const key of ['CV', 'Google Scholar']) {
+    const href = `href="${escape(data('site').links[key])}"`;
+    assert.ok(output('/').includes(href));
+    assert.equal(output('/about/').split(href).length, 2, `About should link to ${key} once`);
+  }
   assert.ok(output('/').includes(data('site').degree));
   assert.ok(existsSync('_site/.nojekyll'));
   assert.match(output('/404.html'), /noindex/);

@@ -125,8 +125,8 @@ input {display:block; font:inherit; padding:12px 15px; border:1px solid var(--ru
 .about {max-width:740px; margin:0 auto}
 .about p {margin:20px 0 12px}
 #archive .about h1 {font-size:clamp(38px,4.5vw,57px); padding-top:14px}
-.about a {text-underline-offset:.16em; text-decoration:underline; text-decoration-thickness:1px}
-.about a {color:var(--accent)}
+.about p a {color:var(--accent); text-underline-offset:.16em; text-decoration:underline; text-decoration-thickness:1px}
+.about .links {justify-content:flex-start; gap:0 28px; margin-top:18px}
 .about img {object-fit:cover; border-radius:50%; object-position:50% 38%; float:right; margin:0 0 18px 25px; width:140px; height:140px}
 [hidden] {display:none!important}
 @media(max-width:1100px){
@@ -208,7 +208,7 @@ input {display:block; font:inherit; padding:12px 15px; border:1px solid var(--ru
   .filters {font-size:14px}
 }
 @container (max-width:343px){
-  .links a:not(.x-profile) svg {display:none}
+  .bio .links a:not(.x-profile) svg {display:none}
 }
 @media(max-width:760px){
   #selected .cards {gap:0; margin-top:2px}

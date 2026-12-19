@@ -9,7 +9,3 @@ At [Araya Inc](https://research.araya.org/) I led projects studying the potentia
 While at [Unity Technologies](https://unity.com/), I was a founding developer of the [ML-Agents Toolkit](https://github.com/Unity-Technologies/ml-agents) (18.9k GitHub stars), an open-source library for training deep reinforcement learning agents in virtual environments. I also led the development of the Obstacle Tower Challenge, a reinforcement learning competition attracting over 600 competing teams.
 
 My graduate research at the [University of Oregon](https://www.uoregon.edu/) focused on human navigation and computational models of the brain systems which support it. I used a combination of behavioral experiments and computational modeling to develop a deep learning inspired model of the hippocampal place cell system.
-
-[Download my curriculum vitae](/assets/pdf/juliani_cv.pdf)
-
-[Visit my Google Scholar profile](https://scholar.google.com/citations?user=lzxv-hQAAAAJ)
